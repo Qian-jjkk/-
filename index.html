@@ -1,0 +1,3071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圣地拉萨 - 日光之城文化旅游官网</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=PingFang+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tibetan-red: #8B1A1A;
+      --tibetan-red-light: #A52A2A;
+      --tibetan-red-dark: #5C1010;
+      --snow-white: #FFFFFF;
+      --snow-cream: #FAF8F5;
+      --tibetan-blue: #1E40AF;
+      --tibetan-blue-light: #3B82F6;
+      --barley-yellow: #D4AF37;
+      --barley-yellow-light: #F4D03F;
+      --turquoise-green: #00CED1;
+      --turquoise-green-light: #20B2AA;
+      --text-dark: #2C2C2C;
+      --text-medium: #555555;
+      --text-light: #888888;
+      --bg-gray: #F5F5F0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { 
+      font-family: 'PingFang SC', 'Noto Serif SC', sans-serif; 
+      background-color: var(--snow-white); 
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    ::selection {
+      background: rgba(139, 26, 26, 0.3);
+      color: white;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes slide {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-5px); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-slide { animation: slide 3s ease-in-out infinite; }
+    .opacity-0 { opacity: 0; }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+
+    .text-gradient-red {
+      background: linear-gradient(135deg, var(--tibetan-red) 0%, var(--tibetan-red-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-gold {
+      background: linear-gradient(135deg, var(--barley-yellow) 0%, var(--barley-yellow-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-blue {
+      background: linear-gradient(135deg, var(--tibetan-blue) 0%, var(--tibetan-blue-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-primary {
+      padding: 12px 32px;
+      background: linear-gradient(135deg, var(--tibetan-red) 0%, var(--tibetan-red-light) 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 26, 26, 0.3);
+    }
+
+    .btn-secondary {
+      padding: 10px 24px;
+      background: transparent;
+      color: var(--tibetan-red);
+      border: 2px solid var(--tibetan-red);
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: var(--tibetan-red);
+      color: white;
+    }
+
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+    #navbar .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--tibetan-red);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+    #navbar nav {
+      display: flex;
+      gap: 2rem;
+    }
+    #navbar nav a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    #navbar nav a:hover {
+      color: var(--tibetan-red);
+    }
+    #navbar nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--barley-yellow);
+      transition: width 0.3s ease;
+    }
+    #navbar nav a:hover::after {
+      width: 100%;
+    }
+    #navbar .search-box {
+      position: relative;
+    }
+    #navbar .search-box input {
+      padding: 8px 12px 8px 32px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      width: 200px;
+      transition: all 0.3s ease;
+    }
+    #navbar .search-box input:focus {
+      outline: none;
+      border-color: var(--tibetan-red);
+      width: 250px;
+    }
+    #navbar .search-box::before {
+      content: '🔍';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+    }
+    #navbar .user-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    #navbar .user-actions a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    #navbar .user-actions a:hover {
+      color: var(--tibetan-red);
+    }
+
+    #hero-slider {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #hero-slider .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #hero-slider .hero-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    #hero-slider .hero-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    #hero-slider .hero-title-image {
+      max-width: 90%;
+      max-height: 30vh;
+      margin-bottom: 1rem;
+    }
+    #hero-slider .hero-content p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      margin: 0;
+      opacity: 0.9;
+    }
+    #hero-slider .hero-video {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    #quick-entry {
+      padding: 2rem 5%;
+      background: var(--snow-cream);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    #quick-entry .entry-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      background: white;
+      border-radius: 30px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #quick-entry .entry-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    #quick-entry .entry-item .icon {
+      font-size: 1.5rem;
+    }
+    #quick-entry .entry-item span {
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6rem 5%;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--tibetan-red) 0%, var(--barley-yellow) 50%, var(--tibetan-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-header p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    #destinations {
+      background: var(--snow-white);
+    }
+    #destinations .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    #destinations .dest-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    #destinations .dest-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    #destinations .dest-card .dest-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    #destinations .dest-card .dest-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    #destinations .dest-card:hover .dest-image img {
+      transform: scale(1.1);
+    }
+    #destinations .dest-card .dest-image .dest-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      padding: 5px 15px;
+      background: var(--tibetan-red);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+    #destinations .dest-card .dest-content {
+      padding: 1.5rem;
+    }
+    #destinations .dest-card .dest-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+    #destinations .dest-card .dest-content p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    #destinations .dest-card .dest-content .dest-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    #destinations .dest-card .dest-content .dest-tag {
+      padding: 4px 12px;
+      background: rgba(139, 26, 26, 0.1);
+      color: var(--tibetan-red);
+      border-radius: 10px;
+      font-size: 0.75rem;
+    }
+
+    #hot-routes {
+      background: linear-gradient(180deg, var(--snow-white) 0%, var(--snow-cream) 100%);
+    }
+    #hot-routes .filter-bar {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    #hot-routes .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    #hot-routes .filter-label {
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+    #hot-routes .filter-select {
+      padding: 8px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #hot-routes .filter-select:focus {
+      outline: none;
+      border-color: var(--tibetan-red);
+    }
+    #hot-routes .quick-tags {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    #hot-routes .quick-tags .tag {
+      padding: 6px 16px;
+      background: var(--snow-cream);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #hot-routes .quick-tags .tag:hover {
+      background: rgba(139, 26, 26, 0.1);
+      color: var(--tibetan-red);
+    }
+    #hot-routes .quick-tags .tag.active {
+      background: var(--tibetan-red);
+      color: white;
+    }
+    #hot-routes .route-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    #hot-routes .route-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    #hot-routes .route-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    #hot-routes .route-card.featured {
+      border: 2px solid var(--barley-yellow);
+    }
+    #hot-routes .route-card.featured .featured-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 15px;
+      background: linear-gradient(135deg, var(--barley-yellow) 0%, #FFD700 100%);
+      color: var(--gray-dark);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    #hot-routes .route-card.seasonal .seasonal-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 15px;
+      background: linear-gradient(135deg, var(--tibetan-blue) 0%, var(--tibetan-blue-light) 100%);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    #hot-routes .route-card .route-header {
+      display: flex;
+      gap: 1.2rem;
+      padding: 1.5rem;
+      border-bottom: 1px solid #eee;
+    }
+    #hot-routes .route-card .route-header .route-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--tibetan-red) 0%, var(--barley-yellow) 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    #hot-routes .route-card .route-header .route-info h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+    #hot-routes .route-card .route-header .route-info .route-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    #hot-routes .route-card .route-header .route-info .route-tag {
+      padding: 4px 12px;
+      background: rgba(139, 26, 26, 0.1);
+      color: var(--tibetan-red);
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+    #hot-routes .route-card .route-desc {
+      padding: 1rem 1.5rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      background: var(--snow-cream);
+    }
+    #hot-routes .route-card .route-itinerary {
+      padding: 1rem 1.5rem;
+      background: #fafafa;
+    }
+    #hot-routes .route-card .route-itinerary .itinerary-day {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      padding: 0.4rem 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    #hot-routes .route-card .route-itinerary .itinerary-day::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: var(--tibetan-red);
+      border-radius: 50%;
+    }
+    #hot-routes .route-card .route-highlights {
+      padding: 1.2rem 1.5rem;
+    }
+    #hot-routes .route-card .route-highlights strong {
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    #hot-routes .route-card .route-highlights ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    #hot-routes .route-card .route-highlights li {
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      padding-left: 20px;
+      position: relative;
+    }
+    #hot-routes .route-card .route-highlights li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--turquoise-green);
+      font-weight: 600;
+    }
+    #hot-routes .route-card .route-footer {
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eee;
+      background: var(--snow-white);
+    }
+    #hot-routes .route-card .route-footer .price {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    #hot-routes .route-card .route-footer .price .season-price {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    #hot-routes .route-card .route-footer .price .season-price:first-child {
+      color: var(--turquoise-green);
+    }
+    #hot-routes .route-card .route-footer .price .discount {
+      font-size: 0.85rem;
+      color: var(--barley-yellow);
+      font-weight: 500;
+    }
+    #hot-routes .route-card .route-footer .btn-primary,
+    #hot-routes .route-card .route-footer .btn-secondary {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+    }
+    #hot-routes .route-detail-footer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    #hot-routes .route-detail-footer .detail-section {
+      padding: 1rem;
+    }
+    #hot-routes .route-detail-footer .detail-section h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    #hot-routes .gallery-preview {
+      display: flex;
+      gap: 0.5rem;
+    }
+    #hot-routes .gallery-item {
+      width: 80px;
+      height: 60px;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    #hot-routes .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #hot-routes .gallery-item.more {
+      background: var(--snow-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+    #hot-routes .faq-list .faq-item {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      padding: 0.5rem 0;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    #hot-routes .faq-list .faq-item:hover {
+      color: var(--tibetan-red);
+    }
+    #hot-routes .travelogue-preview .travelogue-item {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      padding: 0.5rem 0;
+      font-style: italic;
+    }
+
+    #culture {
+      background: var(--snow-white);
+    }
+    #culture .culture-detail {
+      margin-bottom: 4rem;
+      background: white;
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    }
+    #culture .culture-section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--snow-cream);
+    }
+    #culture .culture-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--tibetan-red);
+      opacity: 0.3;
+      line-height: 1;
+    }
+    #culture .culture-section-header h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    #culture .culture-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    #culture .culture-content-grid.reverse {
+      direction: rtl;
+    }
+    #culture .culture-content-grid.reverse > * {
+      direction: ltr;
+    }
+    #culture .culture-text p {
+      color: var(--text-medium);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    #culture .culture-text strong {
+      color: var(--tibetan-red);
+    }
+    #culture .citation {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--snow-cream);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      border-left: 4px solid var(--tibetan-red);
+    }
+    #culture .culture-image-box {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    #culture .culture-image-box img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    #culture .img-caption {
+      display: block;
+      padding: 0.8rem;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      #culture .culture-content-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #culture .culture-detail {
+        padding: 1.5rem;
+      }
+    }
+
+    #festivals {
+      background: linear-gradient(180deg, var(--snow-cream) 0%, var(--snow-white) 100%);
+    }
+    #festivals .festival-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    #festivals .festival-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+    }
+    #festivals .festival-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+    #festivals .festival-card .festival-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    #festivals .festival-card .festival-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    #festivals .festival-card:hover .festival-image img {
+      transform: scale(1.1);
+    }
+    #festivals .festival-card .festival-image .festival-date {
+      position: absolute;
+      bottom: 15px;
+      left: 15px;
+      padding: 6px 15px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+    #festivals .festival-card .festival-content {
+      padding: 1.5rem;
+    }
+    #festivals .festival-card .festival-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--tibetan-red);
+    }
+    #festivals .festival-card .festival-content p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    #travelogues {
+      background: var(--snow-white);
+    }
+    #travelogues .travelogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    #travelogues .travelogue-item-detailed {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+      align-items: start;
+    }
+    #travelogues .travelogue-item-detailed.reverse {
+      direction: rtl;
+    }
+    #travelogues .travelogue-item-detailed.reverse > * {
+      direction: ltr;
+    }
+    #travelogues .travelogue-img-large {
+      height: 100%;
+      min-height: 400px;
+    }
+    #travelogues .travelogue-img-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #travelogues .travelogue-text {
+      padding: 2.5rem;
+    }
+    #travelogues .travelogue-text h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    #travelogues .travelogue-text .travelogue-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    #travelogues .travelogue-text p {
+      color: var(--text-medium);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    @media (max-width: 768px) {
+      #travelogues .travelogue-item-detailed {
+        grid-template-columns: 1fr;
+      }
+      #travelogues .travelogue-img-large {
+        min-height: 250px;
+      }
+      #travelogues .travelogue-text {
+        padding: 1.5rem;
+      }
+    }
+
+    #archives {
+      background: linear-gradient(180deg, var(--snow-cream) 0%, var(--snow-white) 100%);
+    }
+    #archives .archive-category {
+      margin-bottom: 3rem;
+    }
+    #archives .archive-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    #archives .archive-icon {
+      font-size: 1.5rem;
+    }
+    #archives .archive-header h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    #archives .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    #archives .archive-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    #archives .archive-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    #archives .archive-card .archive-img {
+      height: 160px;
+      overflow: hidden;
+    }
+    #archives .archive-card .archive-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #archives .archive-card .archive-info {
+      padding: 1.2rem;
+    }
+    #archives .archive-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    #archives .archive-card .archive-desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+    }
+    #archives .archive-card .archive-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    #archives .archive-card .price {
+      color: var(--tibetan-red);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    #archives .archive-card .location {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    #archives .archive-table-section {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    #archives .archive-tables {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    #archives .archive-table-box h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--tibetan-red);
+    }
+    #archives .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    #archives .archive-table th,
+    #archives .archive-table td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    #archives .archive-table th {
+      background: var(--snow-cream);
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    #archives .archive-table td {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+    }
+    #archives .archive-table tr:hover td {
+      background: var(--snow-cream);
+    }
+
+    #map {
+      background: linear-gradient(180deg, var(--snow-cream) 0%, var(--snow-white) 100%);
+    }
+    #map .map-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    #map .map-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+    #map .map-image {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    #map .map-marker {
+      position: absolute;
+      cursor: pointer;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+    }
+    #map .marker-dot {
+      width: 24px;
+      height: 24px;
+      background: var(--tibetan-red);
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      animation: pulse 2s infinite;
+      transition: all 0.3s ease;
+    }
+    #map .map-marker:hover .marker-dot {
+      transform: scale(1.3);
+      background: var(--barley-yellow);
+    }
+    #map .marker-label {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #map .map-marker:hover .marker-label,
+    #map .map-marker.active .marker-label {
+      opacity: 1;
+    }
+    #map .map-marker.active .marker-dot {
+      background: var(--barley-yellow);
+      transform: scale(1.3);
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(139, 26, 26, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(139, 26, 26, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(139, 26, 26, 0); }
+    }
+    #map .spot-info-panel {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      min-height: 400px;
+    }
+    #map .spot-info-panel h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--tibetan-red);
+    }
+    #map .spot-info-panel p {
+      color: var(--text-medium);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    #map .spot-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    #map .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.8rem;
+      background: var(--snow-cream);
+      border-radius: 12px;
+    }
+    #map .detail-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    #map .detail-value {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    @media (max-width: 768px) {
+      #map .map-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2C2C2C 50%, #1a1a1a 100%);
+      color: white;
+      padding: 5rem 5%;
+      position: relative;
+    }
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--tibetan-red) 0%, var(--barley-yellow) 50%, var(--tibetan-blue) 100%);
+    }
+    #footer .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+    }
+    #footer .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--barley-yellow) 0%, #FFD700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #footer p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    #footer h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--barley-yellow);
+    }
+    #footer ul {
+      list-style: none;
+    }
+    #footer ul li {
+      margin-bottom: 0.8rem;
+    }
+    #footer ul li a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    #footer ul li a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    #footer .contact-info {
+      margin-top: 2rem;
+    }
+    #footer .contact-info div {
+      margin-bottom: 0.8rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    #footer .qrcode {
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    #footer .footer-bottom {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    #footer .footer-bottom a {
+      color: var(--barley-yellow);
+      text-decoration: none;
+    }
+    #footer .footer-disclaimer {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    #footer .disclaimer-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: var(--barley-yellow);
+    }
+    #footer .disclaimer-toggle {
+      background: transparent;
+      border: 1px solid var(--barley-yellow);
+      color: var(--barley-yellow);
+      padding: 0.3rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.3s;
+    }
+    #footer .disclaimer-toggle:hover {
+      background: var(--barley-yellow);
+      color: var(--tibetan-red);
+    }
+    #footer .disclaimer-content {
+      display: none;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #footer .disclaimer-content.active {
+      display: block;
+    }
+    #footer .disclaimer-section {
+      margin-bottom: 1.5rem;
+    }
+    #footer .disclaimer-section:last-child {
+      margin-bottom: 0;
+    }
+    #footer .disclaimer-section h5 {
+      color: var(--barley-yellow);
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+    #footer .disclaimer-section p {
+      margin-bottom: 0.6rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+    #footer .disclaimer-section strong {
+      color: var(--barley-yellow);
+    }
+    #footer .disclaimer-summary {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+    #footer .disclaimer-summary span {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    @media (max-width: 768px) {
+      #navbar {
+        padding: 0.8rem 3%;
+      }
+      #navbar nav {
+        display: none;
+      }
+      #navbar .search-box {
+        display: none;
+      }
+      #hero-slider .slide-content h1 {
+        font-size: 2.5rem;
+      }
+      #hero-slider .slide-content p {
+        font-size: 1rem;
+      }
+      #quick-entry {
+        padding: 1rem 3%;
+        gap: 1rem;
+      }
+      #quick-entry .entry-item {
+        padding: 10px 16px;
+      }
+      .section-container {
+        padding: 4rem 3%;
+      }
+      #hot-routes .route-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 图片灯箱样式 */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+    .lightbox-overlay.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .lightbox-content {
+      max-width: 95vw;
+      max-height: 95vh;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      animation: zoomIn 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .lightbox-image-container {
+      position: relative;
+      max-width: 100%;
+      max-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #f8f8f8;
+    }
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      background: rgba(0,0,0,0.1);
+      border: 1px solid rgba(0,0,0,0.2);
+      border-radius: 50%;
+      color: #333;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+    .lightbox-close:hover {
+      background: rgba(0,0,0,0.2);
+      transform: scale(1.1);
+    }
+    .lightbox-info {
+      padding: 15px 25px 25px;
+      color: #333;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      min-height: 60px;
+    }
+    .lightbox-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #8B1A1A;
+    }
+    .lightbox-desc {
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .lightbox-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lightbox-tag {
+      background: rgba(139, 26, 26, 0.1);
+      color: #8B1A1A;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(139, 26, 26, 0.2);
+    }
+    .clickable-image {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .clickable-image:hover {
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <a href="#" class="logo">圣地拉萨</a>
+    <nav>
+      <a href="#destinations">走进拉萨</a>
+      <a href="#hot-routes">游玩推荐</a>
+      <a href="#culture">文化解码</a>
+      <a href="#archives">风物档案</a>
+      <a href="#map">互动地图</a>
+      <a href="#travelogues">探访实录</a>
+    </nav>
+  </nav>
+
+  <section id="hero-slider">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline class="hero-video-bg">
+        <source src="微信视频2026-06-16_231156_901.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-content">
+    </div>
+  </section>
+
+  <section id="destinations" class="section-container">
+    <div class="section-header">
+      <h2>走进拉萨</h2>
+      <p>日光之城，感受藏传佛教文化的魅力</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="1 (2).jpg" alt="布达拉宫">
+          <div class="dest-badge">必游</div>
+        </div>
+        <div class="dest-content">
+          <h3>布达拉宫</h3>
+          <p>世界文化遗产，海拔最高的宫殿</p>
+          <div class="dest-tags">
+            <span class="dest-tag">世界遗产</span>
+            <span class="dest-tag">藏传佛教</span>
+            <span class="dest-tag">标志性建筑</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="21.jpg" alt="大昭寺">
+          <div class="dest-badge">圣地</div>
+        </div>
+        <div class="dest-content">
+          <h3>大昭寺</h3>
+          <p>藏王松赞干布建造，藏传佛教圣地</p>
+          <div class="dest-tags">
+            <span class="dest-tag">千年古寺</span>
+            <span class="dest-tag">释迦牟尼像</span>
+            <span class="dest-tag">转经道</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="20.jpg" alt="八廓街">
+          <div class="dest-badge">古街</div>
+        </div>
+        <div class="dest-content">
+          <h3>八廓街</h3>
+          <p>千年转经道，藏族市井生活</p>
+          <div class="dest-tags">
+            <span class="dest-tag">古建筑</span>
+            <span class="dest-tag">藏式商铺</span>
+            <span class="dest-tag">人文体验</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="25.jpg" alt="纳木错">
+          <div class="dest-badge">圣湖</div>
+        </div>
+        <div class="dest-content">
+          <h3>纳木错</h3>
+          <p>藏北第一大湖，湖水清澈见底</p>
+          <div class="dest-tags">
+            <span class="dest-tag">念青唐古拉</span>
+            <span class="dest-tag">湖畔风光</span>
+            <span class="dest-tag">星空摄影</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="24.jpg" alt="色拉寺">
+          <div class="dest-badge">寺庙</div>
+        </div>
+        <div class="dest-content">
+          <h3>色拉寺</h3>
+          <p>格鲁派六大寺之一，辩经活动著名</p>
+          <div class="dest-tags">
+            <span class="dest-tag">辩经</span>
+            <span class="dest-tag">马头明王</span>
+            <span class="dest-tag">壁画</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="26.jpg" alt="甘丹寺">
+          <div class="dest-badge">寺庙</div>
+        </div>
+        <div class="dest-content">
+          <h3>甘丹寺</h3>
+          <p>格鲁派祖寺，宗喀巴大师创建</p>
+          <div class="dest-tags">
+            <span class="dest-tag">格鲁派</span>
+            <span class="dest-tag">宗喀巴</span>
+            <span class="dest-tag">寺庙建筑</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="27.jpg" alt="罗布林卡">
+          <div class="dest-badge">园林</div>
+        </div>
+        <div class="dest-content">
+          <h3>罗布林卡</h3>
+          <p>历代达赖喇嘛的夏宫，藏式园林典范</p>
+          <div class="dest-tags">
+            <span class="dest-tag">达赖夏宫</span>
+            <span class="dest-tag">园林建筑</span>
+            <span class="dest-tag">珍稀植物</span>
+          </div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-image">
+          <img src="28.jpg" alt="小昭寺">
+          <div class="dest-badge">寺庙</div>
+        </div>
+        <div class="dest-content">
+          <h3>小昭寺</h3>
+          <p>文成公主主持建造，与大昭寺齐名</p>
+          <div class="dest-tags">
+            <span class="dest-tag">文成公主</span>
+            <span class="dest-tag">释迦牟尼</span>
+            <span class="dest-tag">历史古迹</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="culture" class="section-container">
+    <div class="section-header">
+      <h2>文化解码</h2>
+      <p>探寻拉萨的历史渊源、非遗传承与民俗风情</p>
+    </div>
+
+    <!-- 历史渊源 -->
+    <div class="culture-detail">
+      <div class="culture-section-header">
+        <span class="culture-number">01</span>
+        <h3>历史渊源：日光之城的千年传承</h3>
+      </div>
+      <div class="culture-content-grid">
+        <div class="culture-text">
+          <p>拉萨，藏语意为"神佛居住的地方"，古称"逻些"，是西藏自治区首府，也是藏传佛教的圣地。公元7世纪，松赞干布统一青藏高原，建立吐蕃王朝，迎娶唐朝文成公主和尼泊尔尺尊公主，并在此建立宫殿，奠定了拉萨作为高原政治文化中心的基础。</p>
+          <p>据《新唐书·吐蕃传》记载："吐蕃本西羌属，盖百有五十种，散处河、湟、江、岷间。"松赞干布迁都逻些后，"为公主筑一城以夸后世"，即今日布达拉宫之雏形。文成公主入藏时带来释迦牟尼12岁等身像，供奉于大昭寺，使拉萨成为藏传佛教信众心中的圣地。</p>
+          <div class="citation">📚 引用来源：《新唐书·吐蕃传》《西藏通史·松石宝串》《贤者喜宴》</div>
+        </div>
+        <div class="culture-image-box">
+          <img src="2.png" alt="布达拉宫历史">
+          <span class="img-caption">布达拉宫：始建于7世纪，历经1300余年</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 非遗传承 -->
+    <div class="culture-detail">
+      <div class="culture-section-header">
+        <span class="culture-number">02</span>
+        <h3>非遗传承：活态的文化记忆</h3>
+      </div>
+      <div class="culture-content-grid reverse">
+        <div class="culture-image-box">
+          <img src="30.jpg" alt="唐卡绘制">
+          <span class="img-caption">唐卡绘制：国家级非物质文化遗产</span>
+        </div>
+        <div class="culture-text">
+          <p><strong>唐卡艺术</strong>：唐卡是藏族文化中一种独具特色的绘画艺术形式，具有鲜明的民族特点和浓郁的宗教色彩。2006年，唐卡被列入第一批国家级非物质文化遗产名录。绘制一幅唐卡短则数月，长则数年，画师需经过严格的宗教仪轨和学习训练，使用天然矿物颜料，保证画作历经千年而不褪色。</p>
+          <p><strong>藏香制作</strong>：藏香制作技艺同样被列入国家级非遗名录。传统藏香以檀香、沉香、丁香、甘松等多种天然香料和药材为原料，按照藏传佛教经典配方配制，具有净化空气、安神静心的功效。布达拉宫使用的藏香均由指定工坊手工制作，传承数百年。</p>
+          <div class="citation">📚 引用来源：中国非物质文化遗产网·中国非物质文化遗产数字博物馆</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 民俗与节庆 -->
+    <div class="culture-detail">
+      <div class="culture-section-header">
+        <span class="culture-number">03</span>
+        <h3>民俗节庆：信仰与生活的交融</h3>
+      </div>
+      <div class="culture-content-grid">
+        <div class="culture-text">
+          <p><strong>雪顿节</strong>：藏历六月底七月初举行，是拉萨最盛大的传统节日。"雪顿"意为"酸奶宴"，起源于11世纪，最初是僧人结束夏季闭关后的解禁日，信众向僧人供奉酸奶。后来逐渐演变为以展佛、藏戏表演和群众游园为主要内容的盛大节日。展佛仪式在哲蚌寺举行，巨幅释迦牟尼像从山顶铺展至山脚，场面极为壮观。</p>
+          <p><strong>转经文化</strong>：在拉萨，转经是藏族民众日常宗教活动的重要组成部分。八廓街转经道以大昭寺为中心，全长约1000米，每天都有成千上万的信众手持转经筒，口诵六字真言，顺时针绕行。据《西藏民俗》记载，转经一次可积累功德，消除业障，是信众表达虔诚的重要方式。</p>
+          <div class="citation">📚 引用来源：《西藏民俗》期刊、拉萨市文化局节庆资料、《西藏通史》</div>
+        </div>
+        <div class="culture-image-box">
+          <img src="31.jpg" alt="雪顿节展佛">
+          <span class="img-caption">雪顿节展佛：哲蚌寺巨幅唐卡展</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="festivals" class="section-container">
+    <div class="section-header">
+      <h2>节庆民俗</h2>
+      <p>感受拉萨独特的节庆文化</p>
+    </div>
+    <div class="festival-grid">
+      <div class="festival-card">
+        <div class="festival-image">
+          <img src="60.jpg" alt="雪顿节">
+          <div class="festival-date">藏历六月底</div>
+        </div>
+        <div class="festival-content">
+          <h3>雪顿节</h3>
+          <p>拉萨最盛大的节日，哲蚌寺展佛、藏戏表演、群众游园</p>
+        </div>
+      </div>
+      <div class="festival-card">
+        <div class="festival-image">
+          <img src="61.jpg" alt="藏历新年">
+          <div class="festival-date">藏历正月初一</div>
+        </div>
+        <div class="festival-content">
+          <h3>藏历新年</h3>
+          <p>藏族最重要的传统节日，八廓街盛装巡游，互献哈达</p>
+        </div>
+      </div>
+      <div class="festival-card">
+        <div class="festival-image">
+          <img src="66.jpg" alt="望果节">
+          <div class="festival-date">藏历八月</div>
+        </div>
+        <div class="festival-content">
+          <h3>望果节</h3>
+          <p>庆祝丰收的传统节日，绕田巡游、赛马射箭</p>
+        </div>
+      </div>
+      <div class="festival-card">
+        <div class="festival-image">
+          <img src="62.jpg" alt="酥油花灯节">
+          <div class="festival-date">藏历正月十五</div>
+        </div>
+        <div class="festival-content">
+          <h3>酥油花灯节</h3>
+          <p>大昭寺前酥油花展，精美酥油雕塑令人叹为观止</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archives" class="section-container">
+    <div class="section-header">
+      <h2>风物档案</h2>
+      <p>拉萨特色美食、手工艺、方言与建筑图鉴</p>
+    </div>
+
+    <!-- 特色美食 -->
+    <div class="archive-category">
+      <div class="archive-header">
+        <span class="archive-icon">🍜</span>
+        <h3>特色美食</h3>
+      </div>
+      <div class="archive-grid">
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="41.jpg" alt="酥油茶">
+          </div>
+          <div class="archive-info">
+            <h4>酥油茶</h4>
+            <p class="archive-desc">藏族日常饮品，以砖茶、酥油、盐为原料，用茶桶捣制而成，香浓可口，御寒提神。</p>
+            <div class="archive-meta">
+              <span class="price">¥5-15/壶</span>
+              <span class="location">📍 八廓街各甜茶馆</span>
+            </div>
+          </div>
+        </div>
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="42.jpg" alt="糌粑">
+          </div>
+          <div class="archive-info">
+            <h4>糌粑</h4>
+            <p class="archive-desc">藏族传统主食，将青稞炒熟磨粉，加酥油茶捏制而成，营养丰富，便于携带。</p>
+            <div class="archive-meta">
+              <span class="price">¥10-20/份</span>
+              <span class="location">📍 藏餐馆、民宿</span>
+            </div>
+          </div>
+        </div>
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="43.jpg" alt="牦牛肉火锅">
+          </div>
+          <div class="archive-info">
+            <h4>牦牛肉火锅</h4>
+            <p class="archive-desc">选用高原牦牛肉，肉质鲜嫩，汤底浓郁，配以藏式香料，是拉萨最具特色的美食。</p>
+            <div class="archive-meta">
+              <span class="price">¥80-150/锅</span>
+              <span class="location">📍 功德林、天海路</span>
+            </div>
+          </div>
+        </div>
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="44.jpg" alt="藏面">
+          </div>
+          <div class="archive-info">
+            <h4>藏面</h4>
+            <p class="archive-desc">用青稞面手工拉制，搭配牦牛肉汤和酸萝卜，是拉萨街头最常见的小吃。</p>
+            <div class="archive-meta">
+              <span class="price">¥8-15/碗</span>
+              <span class="location">📍 光明港琼甜茶馆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手工艺 -->
+    <div class="archive-category">
+      <div class="archive-header">
+        <span class="archive-icon">🎨</span>
+        <h3>传统手工艺</h3>
+      </div>
+      <div class="archive-grid">
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="35.jpg" alt="唐卡">
+          </div>
+          <div class="archive-info">
+            <h4>唐卡</h4>
+            <p class="archive-desc">藏传佛教绘画艺术，使用天然矿物颜料，绘制佛像、佛经故事，可收藏或装饰。</p>
+            <div class="archive-meta">
+              <span class="price">¥500-50000/幅</span>
+              <span class="location">📍 八廓街唐卡店</span>
+            </div>
+          </div>
+        </div>
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="36.jpg" alt="藏香">
+          </div>
+          <div class="archive-info">
+            <h4>藏香</h4>
+            <p class="archive-desc">以多种天然香料和药材配制，具有安神静心、净化空气的功效，是馈赠佳品。</p>
+            <div class="archive-meta">
+              <span class="price">¥30-200/盒</span>
+              <span class="location">📍 八廓街、布达拉宫商店</span>
+            </div>
+          </div>
+        </div>
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="38.jpg" alt="藏银首饰">
+          </div>
+          <div class="archive-info">
+            <h4>藏银首饰</h4>
+            <p class="archive-desc">手工打造的银饰，镶嵌珊瑚、松石，图案多为吉祥八宝，具有民族特色。</p>
+            <div class="archive-meta">
+              <span class="price">¥50-800/件</span>
+              <span class="location">📍 八廓街饰品店</span>
+            </div>
+          </div>
+        </div>
+        <div class="archive-card">
+          <div class="archive-img">
+            <img src="40.jpg" alt="氆氇">
+          </div>
+          <div class="archive-info">
+            <h4>氆氇</h4>
+            <p class="archive-desc">藏族传统手工羊毛织品，用于制作藏袍、卡垫，质地厚实，保暖耐用。</p>
+            <div class="archive-meta">
+              <span class="price">¥100-500/米</span>
+              <span class="location">📍 八廓街、冲赛康市场</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 方言与建筑 -->
+    <div class="archive-table-section">
+      <div class="archive-header">
+        <span class="archive-icon">🏠</span>
+        <h3>方言与建筑</h3>
+      </div>
+      <div class="archive-tables">
+        <div class="archive-table-box">
+          <h4>常用藏语</h4>
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>藏语</th>
+                <th>汉语意思</th>
+                <th>使用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>扎西德勒</td><td>吉祥如意</td><td>问候、祝福</td></tr>
+              <tr><td>贡卡姆桑</td><td>你好</td><td>日常打招呼</td></tr>
+              <tr><td>突及其</td><td>谢谢</td><td>表达感谢</td></tr>
+              <tr><td>格桑</td><td>幸福/美好</td><td>形容美好事物</td></tr>
+              <tr><td>措</td><td>湖</td><td>如纳木错</td></tr>
+              <tr><td>拉</td><td>山/神</td><td>如唐古拉</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="archive-table-box">
+          <h4>藏式建筑特色</h4>
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>建筑元素</th>
+                <th>特色描述</th>
+                <th>代表建筑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>白墙红檐</td><td>墙体白色，窗框黑色，屋檐红色</td><td>八廓街民居</td></tr>
+              <tr><td>金顶</td><td>铜鎏金屋顶，在阳光下熠熠生辉</td><td>大昭寺、布达拉宫</td></tr>
+              <tr><td>玛尼石</td><td>刻有经文的石头，用于祈福</td><td>转经道、山口</td></tr>
+              <tr><td>经幡</td><td>五彩旗帜，印有经文，随风祈福</td><td>布达拉宫广场</td></tr>
+              <tr><td>盲窗</td><td>假窗户装饰，具有宗教象征意义</td><td>布达拉宫</td></tr>
+              <tr><td>阿嘎土</td><td>夯实地面的材料，光滑耐用</td><td>寺院大殿</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="travelogues" class="section-container">
+    <div class="section-header">
+      <h2>探访实录</h2>
+      <p>实地探访，记录真实的拉萨见闻</p>
+    </div>
+    <div class="travelogue-list">
+      <div class="travelogue-item-detailed">
+        <div class="travelogue-img-large">
+          <img src="1 (2).jpg" alt="布达拉宫实地拍摄">
+        </div>
+        <div class="travelogue-text">
+          <h3>🏯 布达拉宫：世界屋脊上的明珠</h3>
+          <div class="travelogue-meta">
+            <span>📍 拉萨市城关区北京中路35号</span>
+            <span>📅 2024年6月探访</span>
+          </div>
+          <p>清晨七点，我便来到布达拉宫广场等待日出。当第一缕阳光洒在布达拉宫的金顶上，整座宫殿被染成金黄色，那一刻的震撼无法用言语形容。布达拉宫始建于公元7世纪松赞干布时期，后经五世达赖喇嘛重建，距今已有1300多年历史。宫殿高117米，共13层，占地36万平方米，是世界上海拔最高、规模最大的宫殿建筑群。</p>
+          <p>进入布达拉宫需要提前预约门票，每天限流5000人。我提前一周在官网预约，幸运的是成功抢到了门票。进入宫殿后，沿着陡峭的石阶向上攀登，每一步都需要缓慢前行以适应海拔。宫内的红宫和白宫各有特色，红宫主要用于宗教活动，供奉着历代达赖喇嘛的灵塔；白宫则是处理政务和居住的地方。最令我震撼的是五世达赖喇嘛的灵塔，耗黄金3700多公斤，镶嵌着无数珍珠宝石，是布达拉宫内最珍贵的文物。</p>
+          <p>参观全程约3小时，导游讲解非常详细。在海拔3700米的地方攀爬确实需要体力，建议携带氧气瓶和足够的水。参观结束后，我在药王山观景台拍摄了50元人民币背面的同款照片，这里是拍摄布达拉宫全景的最佳位置。</p>
+        </div>
+      </div>
+
+      <div class="travelogue-item-detailed reverse">
+        <div class="travelogue-text">
+          <h3>🙏 大昭寺：藏传佛教的圣地</h3>
+          <div class="travelogue-meta">
+            <span>📍 拉萨市城关区八廓街</span>
+            <span>📅 2024年6月探访</span>
+          </div>
+          <p>大昭寺位于八廓街的中心，是拉萨最古老的寺庙，始建于公元647年，由藏王松赞干布建造。寺门前终日香火缭绕，信众们五体投地磕长头的场景令人动容。我一大早就来到大昭寺，门外已经排起了长队，都是前来朝拜的信徒。</p>
+          <p>进入寺内，首先映入眼帘的是供奉在正殿的释迦牟尼12岁等身像。这尊佛像由文成公主从长安带入西藏，是藏传佛教最神圣的佛像。佛像前供奉着酥油灯，灯光摇曳，信徒们依次向前献上哈达和供品。导游告诉我，这尊佛像在藏族信众心中的地位极高，许多人一生最大的愿望就是能亲眼见到这尊佛像。</p>
+          <p>大昭寺的建筑风格融合了藏、唐、尼泊尔、印度的特色，金顶在阳光的照耀下熠熠生辉。我沿着寺内的回廊漫步，墙上保存着精美的壁画，描绘了佛教传入西藏的历史故事。在寺院的二楼平台上，可以俯瞰八廓街的全景，看到成千上万的信众手持转经筒，沿着转经道虔诚地行走。这种信仰的力量深深震撼了我，让我对藏族文化有了更深的理解。</p>
+        </div>
+        <div class="travelogue-img-large">
+          <img src="33.jpg" alt="大昭寺实地拍摄">
+        </div>
+      </div>
+
+      <div class="travelogue-item-detailed">
+        <div class="travelogue-img-large">
+          <img src="20.jpg" alt="八廓街实地拍摄">
+        </div>
+        <div class="travelogue-text">
+          <h3>🚶 八廓街：千年转经道上的烟火气</h3>
+          <div class="travelogue-meta">
+            <span>📍 拉萨市城关区八廓街</span>
+            <span>📅 2024年6月探访</span>
+          </div>
+          <p>八廓街是拉萨最著名的转经道，也是这座古城最具生活气息的地方。街道呈圆形，以大昭寺为中心，全长约1000米。我花了一整天的时间在这里漫步，感受这条千年古街的独特魅力。清晨的八廓街最为宁静，只有少数早起的信众沿着转经道行走，转经筒发出的"咯吱"声在空气中回荡。</p>
+          <p>随着太阳升起，八廓街逐渐热闹起来。街道两旁是保存完好的藏式建筑，白色的墙体、黑色的窗框、五彩的经幡，每一处都充满了藏族风情。沿街分布着各式各样的店铺，有售卖藏香的、有制作唐卡的、有经营藏饰的，还有许多藏餐馆和甜茶馆。我走进一家名为"光明港琼"的甜茶馆，点了一壶甜茶和一碗藏面，与当地人坐在一起，感受最地道的拉萨生活。甜茶的味道有点像奶茶，但更加浓郁香甜，一杯只要1块钱，非常实惠。</p>
+          <p>午后，我在街角的玛吉阿米餐厅用餐。这家餐厅因仓央嘉措的爱情故事而闻名，坐在三楼的露台上，可以俯瞰八廓街的全景。夕阳西下，金色的阳光洒在转经道上，信众们的身影被拉得很长，整个八廓街笼罩在一片祥和的氛围中。这一刻，我深深理解了为什么拉萨被称为"日光之城"。</p>
+        </div>
+      </div>
+
+      <div class="travelogue-item-detailed reverse">
+        <div class="travelogue-text">
+          <h3>🏔️ 纳木错：天湖边的守望</h3>
+          <div class="travelogue-meta">
+            <span>📍 拉萨市当雄县纳木错湖</span>
+            <span>📅 2024年6月探访</span>
+          </div>
+          <p>纳木错位于拉萨以北约240公里处，是世界上海拔最高的大型湖泊，湖面海拔4718米。为了看到纳木错的日出，我凌晨四点就从拉萨出发，沿着青藏公路一路向北。车窗外是广袤的藏北草原，偶尔能看到成群的牦牛和藏羚羊。经过4小时的车程，我们终于到达了纳木错。</p>
+          <p>当第一眼看到纳木错时，我被眼前的景色深深震撼。湖水呈现出一种难以形容的蓝色，像是宝石般晶莹剔透，远处的念青唐古拉雪山倒映在湖面上，形成一幅绝美的画卷。湖边是一片广阔的草甸，夏季时节开满了各种野花，红的、黄的、紫的，点缀在绿色的草原上，美不胜收。</p>
+          <p>我沿着湖边漫步，湖水清澈见底，可以看到湖底的石头。湖边的玛尼堆上挂满了五彩经幡，在风中猎猎作响。当地的藏族牧民热情地邀请我品尝酥油茶和糌粑，虽然语言不通，但他们的笑容和善意让我倍感温暖。在湖边待了整整一天，直到夕阳西下，金色的阳光洒在湖面上，整个纳木错变成了一片金色。回程的路上，我回头望了一眼纳木错，心中暗暗许诺：一定会再来。</p>
+        </div>
+        <div class="travelogue-img-large">
+          <img src="22.jpg" alt="纳木错实地拍摄">
+        </div>
+      </div>
+
+      <div class="travelogue-item-detailed">
+        <div class="travelogue-img-large">
+          <img src="23.jpg" alt="色拉寺实地拍摄">
+        </div>
+        <div class="travelogue-text">
+          <h3>📿 色拉寺：辩经场上的智慧交锋</h3>
+          <div class="travelogue-meta">
+            <span>📍 拉萨市城关区色拉路1号</span>
+            <span>📅 2024年6月探访</span>
+          </div>
+          <p>色拉寺是拉萨三大寺之一，位于拉萨北郊的色拉乌孜山脚下。寺院创建于1419年，是藏传佛教格鲁派六大主寺之一。与其他寺庙不同，色拉寺最吸引我的是这里每天下午举行的辩经活动。辩经是藏传佛教僧人学习佛法的重要方式，通过一问一答的形式来检验对佛经的理解。</p>
+          <p>下午三点，我准时来到辩经场。僧人们身着红色僧袍，分成两排相对而坐。辩经开始时，一位僧人站立提问，另一位坐着回答。站立的僧人一边大声提问，一边用力拍手，身体前后晃动，表情丰富而专注；坐着的僧人则冷静应对，引经据典进行反驳。虽然听不懂藏语，但从他们的表情和动作中，我能感受到这场智慧交锋的激烈程度。</p>
+          <p>导游告诉我，辩经有着严格的规则和逻辑，每一个动作都有特定的含义。拍手表示催促对方回答，拉扯佛珠表示引用佛经，跺脚则表示对对方观点的质疑。色拉寺的辩经以其激烈和精彩而闻名全藏区，每天都有大量游客慕名前来观看。看完辩经后，我在寺内漫步，参观了马头明王殿和大殿，感受到这座古老寺院深厚的文化底蕴。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="section-container">
+    <div class="section-header">
+      <h2>互动地图</h2>
+      <p>点击地图上的标记，探索拉萨必访景点</p>
+    </div>
+    <div class="map-container">
+      <div class="map-wrapper">
+        <img src="4.png" alt="拉萨地图" class="map-image">
+        <!-- 标记点 -->
+        <div class="map-marker" style="top: 45%; left: 48%;" data-spot="potala">
+          <div class="marker-dot"></div>
+          <div class="marker-label">布达拉宫</div>
+        </div>
+        <div class="map-marker" style="top: 50%; left: 52%;" data-spot="jokhang">
+          <div class="marker-dot"></div>
+          <div class="marker-label">大昭寺</div>
+        </div>
+        <div class="map-marker" style="top: 48%; left: 55%;" data-spot="barkhor">
+          <div class="marker-dot"></div>
+          <div class="marker-label">八廓街</div>
+        </div>
+        <div class="map-marker" style="top: 35%; left: 42%;" data-spot="sera">
+          <div class="marker-dot"></div>
+          <div class="marker-label">色拉寺</div>
+        </div>
+        <div class="map-marker" style="top: 38%; left: 58%;" data-spot="drepung">
+          <div class="marker-dot"></div>
+          <div class="marker-label">哲蚌寺</div>
+        </div>
+        <div class="map-marker" style="top: 15%; left: 50%;" data-spot="namtso">
+          <div class="marker-dot"></div>
+          <div class="marker-label">纳木错</div>
+        </div>
+      </div>
+      <!-- 景点信息面板 -->
+      <div class="spot-info-panel" id="spot-info">
+        <style>
+          /* 藏式风格标记 */
+          .map-marker {
+            transition: all 0.3s ease;
+          }
+          .marker-dot {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #8B1A1A 0%, #C41E3A 100%);
+            border-radius: 50%;
+            border: 4px solid #FFF8E7;
+            box-shadow: 0 4px 15px rgba(139, 26, 26, 0.4);
+            animation: tibetanPulse 2s infinite;
+          }
+          .marker-dot::before {
+            content: '⛺';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+          }
+          @keyframes tibetanPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
+          }
+          .map-marker:hover .marker-dot,
+          .map-marker.active .marker-dot {
+            transform: scale(1.4);
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+          }
+          .marker-label {
+            background: linear-gradient(135deg, #FFF8E7 0%, #F5E6D3 100%);
+            border: 1px solid #8B1A1A;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            color: #8B1A1A;
+            font-size: 12px;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+          }
+          .spot-info-panel {
+            background: linear-gradient(180deg, #FFF8E7 0%, #FFFFFF 100%);
+            border-top: 3px solid #8B1A1A;
+          }
+          .spot-info-panel h3 {
+            position: relative;
+            padding-left: 24px;
+          }
+          .spot-info-panel h3::before {
+            content: '🏔️';
+            position: absolute;
+            left: 0;
+            top: 2px;
+          }
+          .detail-item {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFFFFF 100%);
+            border-left: 4px solid #8B1A1A;
+          }
+          .spot-image-wrapper {
+            width: 100%;
+            height: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+          }
+          .spot-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+          .spot-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+          }
+          .star {
+            color: #FFD700;
+            font-size: 16px;
+          }
+          .spot-tip {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-left: 4px solid #2E7D32;
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #2E7D32;
+            margin-top: 1rem;
+          }
+          .prayer-flag {
+            position: absolute;
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(90deg, #FF0000, #FF8C00, #FFD700, #00CED1, #0000FF);
+            transform-origin: top center;
+            animation: flagWave 3s ease-in-out infinite;
+            opacity: 0.8;
+          }
+          @keyframes flagWave {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+          }
+        </style>
+        <div class="spot-info-content">
+          <div class="spot-image-wrapper" id="spot-image-wrapper" style="display: none;">
+            <img id="spot-image" src="" alt="">
+          </div>
+          <h3 id="spot-name">点击地图标记查看景点</h3>
+          <div class="spot-rating" id="spot-rating" style="display: none;">
+            <span class="star">⭐⭐⭐⭐⭐</span>
+            <span id="spot-score">4.9</span>
+            <span id="spot-visitors">(10万+游客推荐)</span>
+          </div>
+          <p id="spot-desc">选择上方的标记点，了解拉萨各大景点的详细介绍、开放时间及门票信息。</p>
+          <div class="spot-details" id="spot-details" style="display: none;">
+            <div class="detail-item">
+              <span class="detail-label">📍 地址</span>
+              <span class="detail-value" id="spot-address"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">🕐 开放时间</span>
+              <span class="detail-value" id="spot-hours"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">🎫 门票</span>
+              <span class="detail-value" id="spot-ticket"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">⭐ 特色</span>
+              <span class="detail-value" id="spot-feature"></span>
+            </div>
+          </div>
+          <div class="spot-tip" id="spot-tip" style="display: none;">
+            <strong>💡 旅行小贴士：</strong><span id="tip-text"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hot-routes" class="section-container">
+    <div class="section-header">
+      <h2>游玩推荐</h2>
+      <p>精选拉萨及周边路线，深度体验日光之城魅力</p>
+    </div>
+    
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">筛选:</span>
+        <select class="filter-select" id="duration-filter">
+          <option value="all">行程时长</option>
+          <option value="1day">1日游</option>
+          <option value="2-3day">2-3日游</option>
+          <option value="4-5day">4-5日游</option>
+          <option value="multi">多日游</option>
+        </select>
+        <select class="filter-select" id="theme-filter">
+          <option value="all">主题类型</option>
+          <option value="culture">人文观光</option>
+          <option value="nature">自然风光</option>
+          <option value="hiking">户外徒步</option>
+          <option value="religion">宗教文化</option>
+        </select>
+        <select class="filter-select" id="way-filter">
+          <option value="all">出行方式</option>
+          <option value="group">跟团游</option>
+          <option value="free">自由行</option>
+          <option value="semi">半自由行</option>
+          <option value="custom">定制游</option>
+        </select>
+      </div>
+      <div class="quick-tags">
+        <span class="tag active" data-tag="beginner">新手友好</span>
+        <span class="tag" data-tag="altitude">高反无忧</span>
+        <span class="tag" data-tag="popular">网红打卡</span>
+        <span class="tag" data-tag="culture">文化体验</span>
+      </div>
+    </div>
+    
+    <div class="route-list">
+      <div class="route-card featured" data-duration="1day" data-theme="culture" data-way="group">
+        <div class="featured-badge">★ 人气爆款</div>
+        <div class="route-header">
+          <div class="route-icon">🏯</div>
+          <div class="route-info">
+            <h3>拉萨经典一日游</h3>
+            <div class="route-tags">
+              <span class="route-tag">必打卡</span>
+              <span class="route-tag">人文经典</span>
+              <span class="route-tag">新手友好</span>
+              <span class="route-tag">高反无忧</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：首次入藏、时间紧张的游客 | 特色：文化体验拉满，节奏轻松</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>08:00-09:00</strong> 酒店接车，导游讲解入藏礼仪与高反注意事项</div>
+          <div class="itinerary-day"><strong>09:00-11:30</strong> 布达拉宫参观，登顶红宫/白宫，听松赞干布与文成公主故事</div>
+          <div class="itinerary-day"><strong>12:00-13:30</strong> 八廓街藏餐体验：酥油茶、糌粑、牦牛肉汤锅</div>
+          <div class="itinerary-day"><strong>14:00-16:00</strong> 大昭寺参观，了解释迦牟尼12岁等身像历史</div>
+          <div class="itinerary-day"><strong>16:30-17:30</strong> 药王山观景台，拍摄50元人民币同款布达拉宫全景</div>
+          <div class="itinerary-day"><strong>18:00</strong> 送回酒店，导游提醒后续注意事项</div>
+        </div>
+        <div class="route-highlights">
+          <strong>跟团优势：</strong>
+          <ul>
+            <li>门票、讲解、交通、午餐全含，不用自己抢布达拉宫门票</li>
+            <li>节奏慢，完全不赶，新手也能轻松适应海拔</li>
+            <li>导游全程提醒高反防护，高反无忧</li>
+            <li>避开"野导"，专业讲解藏传佛教仪轨</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥680/人</span>
+            <span class="discount">含门票+讲解+午餐+交通</span>
+          </div>
+          <a href="#" class="btn-primary">立即预订</a>
+        </div>
+      </div>
+      
+      <div class="route-card" data-duration="1day" data-theme="nature" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">🌅</div>
+          <div class="route-info">
+            <h3>纳木错一日游</h3>
+            <div class="route-tags">
+              <span class="route-tag">圣湖</span>
+              <span class="route-tag">自然风光</span>
+              <span class="route-tag">高反无忧</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：喜欢自然风光、想近距离接触圣湖的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>06:30-11:00</strong> 拉萨出发，沿青藏公路前往纳木错</div>
+          <div class="itinerary-day"><strong>11:00-11:30</strong> 那根拉山口观景，远眺念青唐古拉雪山</div>
+          <div class="itinerary-day"><strong>12:00-14:00</strong> 纳木错湖畔漫步，近距离感受圣湖风光</div>
+          <div class="itinerary-day"><strong>14:00-15:00</strong> 湖边藏餐午餐</div>
+          <div class="itinerary-day"><strong>15:30-19:30</strong> 返回拉萨</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>世界海拔最高的湖泊（4718米）</li>
+            <li>念青唐古拉山观景台拍摄雪山圣湖同框</li>
+            <li>那根拉山口远眺圣湖全景</li>
+            <li>节奏缓慢，适应海拔后再前往</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥580/人</span>
+            <span class="discount">含门票+交通+午餐</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+      
+      <div class="route-card" data-duration="1day" data-theme="nature" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">💎</div>
+          <div class="route-info">
+            <h3>羊卓雍错一日游</h3>
+            <div class="route-tags">
+              <span class="route-tag">三大圣湖</span>
+              <span class="route-tag">环湖公路</span>
+              <span class="route-tag">网红打卡</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：喜欢自然风光、摄影爱好者、想轻松体验圣湖的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>07:30-10:30</strong> 拉萨出发，沿雅鲁藏布江行驶前往羊湖</div>
+          <div class="itinerary-day"><strong>10:30-12:00</strong> 岗巴拉山口观景，拍摄羊湖全景大片</div>
+          <div class="itinerary-day"><strong>12:30-14:00</strong> 羊湖观景台午餐+轻徒步</div>
+          <div class="itinerary-day"><strong>14:30-17:30</strong> 返回拉萨，途中打卡藏式村落</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>岗巴拉山口观景台拍摄"碧玉般的圣湖"</li>
+            <li>环湖公路深度体验，近距离感受羊湖风光</li>
+            <li>远眺卡若拉冰川，冰川与圣湖相映</li>
+            <li>网红大片轻松拍，节奏慢无高反风险</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥480/人</span>
+            <span class="discount">含门票+交通+午餐</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+      
+      <div class="route-card" data-duration="2-3day" data-theme="religion" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">📿</div>
+          <div class="route-info">
+            <h3>拉萨三大寺2日深度游</h3>
+            <div class="route-tags">
+              <span class="route-tag">寺庙文化</span>
+              <span class="route-tag">辩经体验</span>
+              <span class="route-tag">文化体验</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：对藏传佛教文化感兴趣、想深入了解寺庙历史的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>Day1 哲蚌寺+色拉寺</strong></div>
+          <div class="itinerary-day"><strong>08:30-11:00</strong> 哲蚌寺参观，了解格鲁派历史与辩经文化</div>
+          <div class="itinerary-day"><strong>11:30-13:00</strong> 色拉寺附近藏餐馆午餐</div>
+          <div class="itinerary-day"><strong>14:00-16:30</strong> 色拉寺参观，观看著名的辩经仪式</div>
+          <div class="itinerary-day"><strong>Day2 甘丹寺+大昭寺</strong></div>
+          <div class="itinerary-day"><strong>08:30-11:30</strong> 甘丹寺参观，了解宗喀巴大师的故事</div>
+          <div class="itinerary-day"><strong>12:00-13:30</strong> 甘丹寺附近用餐</div>
+          <div class="itinerary-day"><strong>14:30-16:30</strong> 返回拉萨参观大昭寺，感受信徒虔诚氛围</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>全程专业导游讲解，深入了解藏传佛教格鲁派历史</li>
+            <li>色拉寺辩经现场体验，感受藏传佛教学习氛围</li>
+            <li>甘丹寺山顶风光，俯瞰拉萨河谷</li>
+            <li>了解辩经规则和意义，深入体验宗教文化</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥880/人</span>
+            <span class="discount">含门票+讲解+交通+午餐</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+      
+      <div class="route-card seasonal" data-duration="1day" data-theme="culture" data-way="group">
+        <div class="seasonal-badge">📸 旅拍推荐</div>
+        <div class="route-header">
+          <div class="route-icon">👗</div>
+          <div class="route-info">
+            <h3>藏装旅拍体验</h3>
+            <div class="route-tags">
+              <span class="route-tag">网红打卡</span>
+              <span class="route-tag">个人写真</span>
+              <span class="route-tag">文化体验</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：喜欢拍照、想留下独特旅行纪念的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>09:00-10:00</strong> 藏装店挑选服装，专业化妆造型</div>
+          <div class="itinerary-day"><strong>10:00-12:00</strong> 布达拉宫广场拍摄</div>
+          <div class="itinerary-day"><strong>12:00-13:30</strong> 八廓街藏餐午餐</div>
+          <div class="itinerary-day"><strong>14:00-17:00</strong> 八廓街、大昭寺广场拍摄</div>
+          <div class="itinerary-day"><strong>17:00-17:30</strong> 换装结束，约定取片时间</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>专业摄影师一对一服务，指导摆姿</li>
+            <li>精美藏装造型，多种款式可选</li>
+            <li>赠送20张精修照片，底片全送</li>
+            <li>布达拉宫、八廓街经典场景全覆盖</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥1,280/套</span>
+            <span class="discount">含服装+化妆+拍摄+精修</span>
+          </div>
+          <a href="#" class="btn-primary">立即预订</a>
+        </div>
+      </div>
+      
+      <div class="route-card" data-duration="1day" data-theme="culture" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">🌟</div>
+          <div class="route-info">
+            <h3>拉萨夜景半日游</h3>
+            <div class="route-tags">
+              <span class="route-tag">夜景</span>
+              <span class="route-tag">浪漫</span>
+              <span class="route-tag">网红打卡</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：喜欢夜景、想体验拉萨夜生活的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>18:00-19:00</strong> 布达拉宫广场等待灯光亮起</div>
+          <div class="itinerary-day"><strong>19:00-20:30</strong> 布达拉宫灯光秀拍摄，宗角禄康公园拍摄倒影</div>
+          <div class="itinerary-day"><strong>20:30-21:30</strong> 八廓街夜景漫步，感受夜晚的转经氛围</div>
+          <div class="itinerary-day"><strong>21:30-23:00</strong> 藏式民谣酒吧体验，品尝青稞酒</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>布达拉宫灯光秀，感受夜晚的庄严与美丽</li>
+            <li>宗角禄康公园拍摄布达拉宫水中倒影</li>
+            <li>八廓街夜景漫步，感受信徒夜间转经</li>
+            <li>藏式民谣酒吧体验，感受拉萨夜生活</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥280/人</span>
+            <span class="discount">含酒吧饮品</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+
+      <!-- 新增路线 -->
+      <div class="route-card" data-duration="2-3day" data-theme="culture" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">🏛️</div>
+          <div class="route-info">
+            <h3>拉萨2日人文深度游</h3>
+            <div class="route-tags">
+              <span class="route-tag">人文经典</span>
+              <span class="route-tag">文化体验</span>
+              <span class="route-tag">新手友好</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：首次入藏，想深度感受拉萨人文，不想走马观花的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>Day1：市区经典人文线</strong></div>
+          <div class="itinerary-day"><strong>08:00-11:30</strong> 布达拉宫参观</div>
+          <div class="itinerary-day"><strong>12:00-13:30</strong> 八廓街藏餐</div>
+          <div class="itinerary-day"><strong>14:00-16:00</strong> 大昭寺参观</div>
+          <div class="itinerary-day"><strong>16:30-17:30</strong> 药王山观景台</div>
+          <div class="itinerary-day"><strong>晚上</strong> 自由逛布达拉宫夜景</div>
+          <div class="itinerary-day"><strong>Day2：藏传佛教三大寺+藏式园林线</strong></div>
+          <div class="itinerary-day"><strong>08:30-11:00</strong> 哲蚌寺参观</div>
+          <div class="itinerary-day"><strong>11:30-13:00</strong> 色拉寺用餐+参观</div>
+          <div class="itinerary-day"><strong>14:30-16:30</strong> 罗布林卡参观</div>
+          <div class="itinerary-day"><strong>17:00-18:00</strong> 宗角禄康公园散步</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>深度体验拉萨核心人文景点</li>
+            <li>感受藏传佛教三大寺的庄严</li>
+            <li>参观罗布林卡藏式园林</li>
+            <li>节奏适中，适合首次入藏游客</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥1,280/人</span>
+            <span class="discount">含门票+讲解+交通+2午餐</span>
+          </div>
+          <a href="#" class="btn-primary">立即预订</a>
+        </div>
+      </div>
+
+      <div class="route-card" data-duration="2-3day" data-theme="nature" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">💎</div>
+          <div class="route-info">
+            <h3>拉萨+羊湖2日风光游</h3>
+            <div class="route-tags">
+              <span class="route-tag">自然风光</span>
+              <span class="route-tag">网红打卡</span>
+              <span class="route-tag">高反无忧</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：想兼顾市区适应和周边风光的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>Day1：拉萨市区适应</strong></div>
+          <div class="itinerary-day"><strong>上午</strong> 酒店休息适应海拔</div>
+          <div class="itinerary-day"><strong>下午</strong> 布达拉宫广场、药王山轻松游览</div>
+          <div class="itinerary-day"><strong>Day2：羊卓雍措一日往返</strong></div>
+          <div class="itinerary-day"><strong>07:30-10:30</strong> 前往羊卓雍措</div>
+          <div class="itinerary-day"><strong>10:30-12:00</strong> 岗巴拉山口观景</div>
+          <div class="itinerary-day"><strong>12:30-14:00</strong> 羊湖观景台午餐+轻徒步</div>
+          <div class="itinerary-day"><strong>14:30-17:30</strong> 返回拉萨</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>第一天轻松适应海拔，避免高反</li>
+            <li>羊湖全景打卡，网红大片轻松拍</li>
+            <li>全程跟团，省心省力</li>
+            <li>含门票、午餐、交通</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥980/人</span>
+            <span class="discount">含门票+交通+2午餐</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+
+      <div class="route-card" data-duration="2-3day" data-theme="hiking" data-way="group">
+        <div class="route-header">
+          <div class="route-icon">🥾</div>
+          <div class="route-info">
+            <h3>纳木错轻徒步2日游</h3>
+            <div class="route-tags">
+              <span class="route-tag">户外徒步</span>
+              <span class="route-tag">自然风光</span>
+              <span class="route-tag">高反无忧</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：喜欢户外活动、想近距离接触圣湖的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>Day1：拉萨-纳木错</strong></div>
+          <div class="itinerary-day"><strong>06:30-11:00</strong> 前往纳木错</div>
+          <div class="itinerary-day"><strong>11:00-11:30</strong> 那根拉山口观景</div>
+          <div class="itinerary-day"><strong>12:00-17:00</strong> 纳木错湖畔轻徒步</div>
+          <div class="itinerary-day"><strong>Day2：纳木错日出-返回拉萨</strong></div>
+          <div class="itinerary-day"><strong>06:00-07:00</strong> 纳木错日出</div>
+          <div class="itinerary-day"><strong>07:30-08:30</strong> 早餐</div>
+          <div class="itinerary-day"><strong>09:00-13:00</strong> 返回拉萨</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>纳木错湖畔轻徒步，近距离接触圣湖</li>
+            <li>拍摄纳木错日出，感受圣湖的宁静</li>
+            <li>节奏慢，无高反风险</li>
+            <li>欣赏念青唐古拉雪山风光</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥1,180/人</span>
+            <span class="discount">含门票+交通+住宿+餐</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+
+      <div class="route-card" data-duration="2-3day" data-theme="culture" data-way="free">
+        <div class="route-header">
+          <div class="route-icon">🗺️</div>
+          <div class="route-info">
+            <h3>拉萨自由行2日人文攻略</h3>
+            <div class="route-tags">
+              <span class="route-tag">自由行</span>
+              <span class="route-tag">人文观光</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：喜欢自由安排、想深度体验拉萨的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>Day1：</strong></div>
+          <div class="itinerary-day"><strong>上午</strong> 提前预约布达拉宫门票，自行前往参观</div>
+          <div class="itinerary-day"><strong>中午</strong> 八廓街藏餐，推荐「玛吉阿米」</div>
+          <div class="itinerary-day"><strong>下午</strong> 大昭寺参观，八廓街转经</div>
+          <div class="itinerary-day"><strong>傍晚</strong> 药王山拍布达拉宫全景</div>
+          <div class="itinerary-day"><strong>Day2：</strong></div>
+          <div class="itinerary-day"><strong>上午</strong> 哲蚌寺参观</div>
+          <div class="itinerary-day"><strong>下午</strong> 色拉寺辩经，罗布林卡参观</div>
+          <div class="itinerary-day"><strong>晚上</strong> 宗角禄康公园散步，看布达拉宫夜景</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>自由安排时间，深度体验拉萨</li>
+            <li>推荐本地口碑藏餐馆</li>
+            <li>灵活调整行程</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>自由定制</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+
+      <div class="route-card" data-duration="2-3day" data-theme="culture" data-way="semi">
+        <div class="route-header">
+          <div class="route-icon">🤝</div>
+          <div class="route-info">
+            <h3>半自由行2日游</h3>
+            <div class="route-tags">
+              <span class="route-tag">半自由行</span>
+              <span class="route-tag">人文观光</span>
+              <span class="route-tag">灵活自由</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：想省心又想自由安排的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day"><strong>Day1：跟团游布达拉宫+大昭寺</strong></div>
+          <div class="itinerary-day">含门票、讲解、交通，不用自己抢票</div>
+          <div class="itinerary-day"><strong>Day2：自由活动</strong></div>
+          <div class="itinerary-day">可自行逛八廓街、打卡小众咖啡馆、去扎基寺拜财神</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>热门景点跟团，省心省力</li>
+            <li>自由活动时间，灵活安排</li>
+            <li>兼顾省心与自由</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>¥880/人</span>
+            <span class="discount">含Day1门票+讲解+交通</span>
+          </div>
+          <a href="#" class="btn-secondary">查看详情</a>
+        </div>
+      </div>
+
+      <div class="route-card" data-duration="2-3day" data-theme="culture" data-way="custom">
+        <div class="route-header">
+          <div class="route-icon">✨</div>
+          <div class="route-info">
+            <h3>定制化2-3日人文游</h3>
+            <div class="route-tags">
+              <span class="route-tag">定制游</span>
+              <span class="route-tag">专属服务</span>
+            </div>
+          </div>
+        </div>
+        <div class="route-desc">适合人群：有特殊需求、想个性化体验的游客</div>
+        <div class="route-itinerary">
+          <div class="itinerary-day">根据您的需求定制，例如：</div>
+          <div class="itinerary-day">• 想多逛小众寺庙：扎基寺、小昭寺、帕邦喀</div>
+          <div class="itinerary-day">• 想体验藏式生活：藏民家访、藏装旅拍、藏式手工体验</div>
+          <div class="itinerary-day">• 想避开人流：调整行程时间，错峰参观</div>
+        </div>
+        <div class="route-highlights">
+          <ul>
+            <li>专属定制行程，满足个性化需求</li>
+            <li>专属导游服务</li>
+            <li>灵活调整，品质保证</li>
+          </ul>
+        </div>
+        <div class="route-footer">
+          <div class="price">
+            <span>按需定制</span>
+          </div>
+          <a href="#" class="btn-primary">联系定制</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo">圣地拉萨</div>
+        <p>官方旅游信息平台，为您提供最全面的拉萨旅游资讯与服务，带您领略日光之城的独特魅力。</p>
+      </div>
+      <div>
+        <h4>快速链接</h4>
+        <ul>
+          <li><a href="#destinations">走进拉萨</a></li>
+          <li><a href="#hot-routes">游玩推荐</a></li>
+          <li><a href="#culture">文化解码</a></li>
+          <li><a href="#archives">风物档案</a></li>
+          <li><a href="#map">互动地图</a></li>
+          <li><a href="#travelogues">探访实录</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>旅游服务</h4>
+        <ul>
+          <li><a href="#">门票预订</a></li>
+          <li><a href="#">酒店预订</a></li>
+          <li><a href="#">旅游线路</a></li>
+          <li><a href="#">定制旅行</a></li>
+          <li><a href="#">藏装旅拍</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <div class="contact-info">
+          <div>📞 400-888-9999</div>
+          <div>📧 service@lhasa-tourism.com</div>
+          <div>📍 拉萨市城关区北京东路1号</div>
+        </div>
+        <div class="qrcode">公众号<br>二维码</div>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <div class="disclaimer-title">
+        <span>内容来源与免责声明</span>
+        <button class="disclaimer-toggle" onclick="toggleDisclaimer()">展开详情</button>
+      </div>
+      <div class="disclaimer-content" id="disclaimerContent">
+        <div class="disclaimer-section">
+          <h5>一、内容来源说明</h5>
+          <p><strong>1. 图像素材来源：</strong>本站展示的景点实拍、风景配图均检索自小红书平台公开用户分享游记图文，仅用于拉萨文旅公益宣传、游玩科普展示，非本站原创拍摄作品。</p>
+          <p><strong>2. 文字内容来源：</strong>网站内景点介绍、游玩攻略、文化解读、路线推荐等全部文本内容由人工智能生成创作。</p>
+          <p><strong>3. 视频素材来源：</strong>站内科普展示视频节选、转载自中国地理频道公开节目片段，仅作线上文旅科普观赏使用。</p>
+        </div>
+        <div class="disclaimer-section">
+          <h5>二、版权免责条款</h5>
+          <p><strong>1. 图片版权说明：</strong>本站小红书抓取素材无法逐一联系原著作权人，若图片原图作者、版权持有方发现本站使用其作品存在侵权行为，可通过网站预留联系方式告知，我方收到通知后24小时内完成对应图片下架、删除处理。</p>
+          <p><strong>2. 视频版权说明：</strong>视频完整著作权归属中国地理频道，本站仅做片段科普转载；若频道官方或版权方提出下架、删除要求，我方将在24小时内移除全部相关视频内容。</p>
+          <p><strong>3. 文本信息免责：</strong>AI生成文字仅作出行参考科普，景点开放时间、票价、出行政策、民俗介绍等信息存在更新滞后可能，不具备绝对时效性与权威性，游客出行前请自行通过官方渠道核实准确信息。</p>
+          <p><strong>4. 责任划分说明：</strong>本网站仅提供文旅内容展示，不组织旅游出行、不售卖票务及旅游产品，因参考本站文字、图片、视频内容产生的出行规划偏差、财产损失、人身问题，本站不承担任何法律与经济责任。</p>
+          <p><strong>5. 第三方平台免责：</strong>小红书、中国地理频道仅为素材获取渠道，本站与二者无官方合作关联，站内图文、视频不代表认可素材创作者全部观点。</p>
+        </div>
+      </div>
+      <div class="disclaimer-summary">
+        <span>内容来源说明：本站配图取自小红书公开用户图文，文案由AI生成，科普视频截取中国地理频道节目片段。</span>
+        <span>免责声明：图文、视频若涉及版权侵权可联系本站24小时内下架；AI文字仅作游玩参考，出行信息请自行核实，本站不承担出行相关一切责任。</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 圣地拉萨旅游官方平台. All rights reserved. <a href="#">隐私政策</a> | <a href="#">服务条款</a> | <a href="#">备案信息</a></p>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+      slides.forEach((slide, index) => {
+        slide.style.display = index === n ? 'flex' : 'none';
+        dots[index].classList.toggle('active', index === n);
+      });
+      currentSlide = n;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function goToSlide(n) {
+      showSlide(n);
+    }
+
+    setInterval(nextSlide, 5000);
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.1)';
+      } else {
+        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.dest-card, .route-card, .culture-card, .festival-card, .travelogue-card, .product-card').forEach(card => {
+      card.classList.add('opacity-0');
+      observer.observe(card);
+    });
+
+    // 路线筛选功能
+    const durationFilter = document.getElementById('duration-filter');
+    const themeFilter = document.getElementById('theme-filter');
+    const wayFilter = document.getElementById('way-filter');
+    const quickTags = document.querySelectorAll('.quick-tags .tag');
+    const routeCards = document.querySelectorAll('.route-card');
+
+    function filterRoutes() {
+      const duration = durationFilter.value;
+      const theme = themeFilter.value;
+      const way = wayFilter.value;
+      
+      const activeTags = Array.from(quickTags).filter(tag => tag.classList.contains('active')).map(tag => tag.getAttribute('data-tag'));
+
+      routeCards.forEach(card => {
+        const cardDuration = card.getAttribute('data-duration');
+        const cardTheme = card.getAttribute('data-theme');
+        const cardWay = card.getAttribute('data-way');
+        const cardTags = Array.from(card.querySelectorAll('.route-tag')).map(tag => tag.textContent.toLowerCase());
+
+        let match = true;
+        
+        if (duration !== 'all' && cardDuration !== duration) {
+          match = false;
+        }
+        if (theme !== 'all' && cardTheme !== theme) {
+          match = false;
+        }
+        if (way !== 'all' && cardWay !== way) {
+          match = false;
+        }
+        
+        if (activeTags.length > 0) {
+          const hasMatchingTag = activeTags.some(tag => 
+            cardTags.includes(tag) || 
+            cardTags.includes(tag === 'beginner' ? '新手友好' : '') ||
+            cardTags.includes(tag === 'altitude' ? '高反无忧' : '') ||
+            cardTags.includes(tag === 'popular' ? '网红打卡' : '') ||
+            cardTags.includes(tag === 'culture' ? '文化体验' : '')
+          );
+          if (!hasMatchingTag) {
+            match = false;
+          }
+        }
+
+        card.style.display = match ? 'block' : 'none';
+      });
+    }
+
+    function toggleDisclaimer() {
+      const content = document.getElementById('disclaimerContent');
+      const button = document.querySelector('.disclaimer-toggle');
+      content.classList.toggle('active');
+      button.textContent = content.classList.contains('active') ? '收起详情' : '展开详情';
+    }
+
+    durationFilter.addEventListener('change', filterRoutes);
+    themeFilter.addEventListener('change', filterRoutes);
+    wayFilter.addEventListener('change', filterRoutes);
+
+    quickTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        tag.classList.toggle('active');
+        filterRoutes();
+      });
+    });
+
+    // 互动地图功能
+    const spotData = {
+      potala: {
+        name: '布达拉宫',
+        desc: '世界上海拔最高、规模最大的宫殿建筑群，始建于公元7世纪，是拉萨的标志性建筑，也是藏传佛教的圣地。登上布达拉宫，可以俯瞰整个拉萨城的美景。',
+        address: '拉萨市城关区北京中路35号',
+        hours: '09:00-16:00（冬季）/ 09:00-16:30（夏季）',
+        ticket: '旺季¥200/人，淡季¥100/人（需提前网上预约）',
+        feature: '红宫白宫、历代达赖灵塔、金顶、无字碑',
+        image: '1 (2).jpg',
+        score: '4.9',
+        visitors: '50万+',
+        tip: '参观布达拉宫需要提前在官方小程序预约，建议提前1小时到达，穿舒适的鞋子，因为需要爬很多台阶。'
+      },
+      jokhang: {
+        name: '大昭寺',
+        desc: '拉萨最古老的寺庙，始建于公元647年，供奉着释迦牟尼12岁等身像，是藏传佛教最神圣的寺院。',
+        address: '拉萨市城关区八廓街',
+        hours: '08:00-18:00',
+        ticket: '¥85/人',
+        feature: '释迦牟尼12岁等身像、金顶、壁画、辩经',
+        image: '21.jpg',
+        score: '4.8',
+        visitors: '30万+',
+        tip: '进入大殿需要脱鞋，建议穿袜子。寺内禁止拍照，尊重宗教信仰和寺院规定。'
+      },
+      barkhor: {
+        name: '八廓街',
+        desc: '拉萨最著名的转经道，以大昭寺为中心，是感受藏族民俗文化和购物的绝佳去处。',
+        address: '拉萨市城关区八廓街',
+        hours: '全天开放',
+        ticket: '免费',
+        feature: '转经道、藏式商铺、玛吉阿米餐厅',
+        image: '20.jpg',
+        score: '4.7',
+        visitors: '100万+',
+        tip: '转经请顺时针方向行走，尊重当地信仰。街上有很多藏式小吃和纪念品，可以体验砍价文化。'
+      },
+      sera: {
+        name: '色拉寺',
+        desc: '藏传佛教格鲁派三大寺之一，位于拉萨北郊，以其精彩的辩经活动而闻名。',
+        address: '拉萨市城关区色拉路1号',
+        hours: '08:00-18:00',
+        ticket: '¥50/人',
+        feature: '辩经、马头明王殿、藏传佛教艺术',
+        image: '24.jpg',
+        score: '4.6',
+        visitors: '15万+',
+        tip: '辩经每天下午14:30开始，建议提前到达占个好位置。辩经时请勿打扰僧人。'
+      },
+      drepung: {
+        name: '哲蚌寺',
+        desc: '藏传佛教格鲁派最大的寺院，曾是西藏最大的寺院，拥有众多珍贵的文物和艺术品。',
+        address: '拉萨市城关区北京西路276号',
+        hours: '08:30-17:30',
+        ticket: '¥50/人',
+        feature: '雪顿节展佛、甘丹颇章、藏经阁',
+        image: '26.jpg',
+        score: '4.5',
+        visitors: '10万+',
+        tip: '雪顿节期间会展巨幅唐卡，非常壮观。寺院面积很大，建议预留半天时间参观。'
+      },
+      namtso: {
+        name: '纳木错',
+        desc: '西藏三大圣湖之一，世界上海拔最高的大型湖泊，湖面海拔4718米，风景壮丽。',
+        address: '拉萨市当雄县纳木错湖',
+        hours: '06:00-20:00',
+        ticket: '¥120/人',
+        feature: '圣湖、念青唐古拉雪山、那根拉山口',
+        image: '25.jpg',
+        score: '4.9',
+        visitors: '20万+',
+        tip: '纳木错海拔很高，注意保暖和防晒。湖边风大，建议带防风外套和帽子。'
+      }
+    };
+
+    const markers = document.querySelectorAll('.map-marker');
+    const spotName = document.getElementById('spot-name');
+    const spotDesc = document.getElementById('spot-desc');
+    const spotAddress = document.getElementById('spot-address');
+    const spotHours = document.getElementById('spot-hours');
+    const spotTicket = document.getElementById('spot-ticket');
+    const spotFeature = document.getElementById('spot-feature');
+    const spotDetails = document.getElementById('spot-details');
+    const spotImage = document.getElementById('spot-image');
+    const spotImageWrapper = document.getElementById('spot-image-wrapper');
+    const spotRating = document.getElementById('spot-rating');
+    const spotScore = document.getElementById('spot-score');
+    const spotVisitors = document.getElementById('spot-visitors');
+    const spotTip = document.getElementById('spot-tip');
+    const tipText = document.getElementById('tip-text');
+
+    markers.forEach(marker => {
+      marker.addEventListener('click', () => {
+        const spot = marker.getAttribute('data-spot');
+        const data = spotData[spot];
+        if (data) {
+          // 更新图片
+          spotImage.src = data.image;
+          spotImageWrapper.style.display = 'block';
+          
+          // 更新评分
+          spotScore.textContent = data.score;
+          spotVisitors.textContent = '(' + data.visitors + '游客推荐)';
+          spotRating.style.display = 'flex';
+          
+          // 更新基本信息
+          spotName.textContent = data.name;
+          spotDesc.textContent = data.desc;
+          spotAddress.textContent = data.address;
+          spotHours.textContent = data.hours;
+          spotTicket.textContent = data.ticket;
+          spotFeature.textContent = data.feature;
+          
+          // 更新小贴士
+          tipText.textContent = data.tip;
+          spotTip.style.display = 'block';
+          
+          spotDetails.style.display = 'flex';
+          
+          // 切换选中状态
+          markers.forEach(m => m.classList.remove('active'));
+          marker.classList.add('active');
+        }
+      });
+    });
+
+    // 图片灯箱功能
+    const lightboxOverlay = document.createElement('div');
+    lightboxOverlay.className = 'lightbox-overlay';
+    lightboxOverlay.innerHTML = `
+      <div class="lightbox-content">
+        <div class="lightbox-image-container">
+          <img class="lightbox-image" id="lightbox-image" src="" alt="">
+          <button class="lightbox-close" id="lightbox-close">&times;</button>
+        </div>
+        <div class="lightbox-info">
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+          <p class="lightbox-desc" id="lightbox-desc"></p>
+          <div class="lightbox-meta" id="lightbox-meta"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lightboxOverlay);
+
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxMeta = document.getElementById('lightbox-meta');
+
+    // 图片信息数据
+    const imageData = {
+      '1 (2).jpg': { title: '布达拉宫', desc: '世界文化遗产，海拔最高的宫殿建筑群，始建于7世纪，是藏传佛教的圣地。', tags: ['世界遗产', '藏传佛教', '标志性建筑'] },
+      '21.jpg': { title: '大昭寺', desc: '藏王松赞干布建造，供奉释迦牟尼12岁等身像，是藏传佛教最重要的寺庙之一。', tags: ['千年古寺', '释迦牟尼像', '转经道'] },
+      '20.jpg': { title: '八廓街', desc: '拉萨最古老的街道，围绕大昭寺的转经道，充满浓郁的藏式风情。', tags: ['历史街区', '转经道', '特色商铺'] },
+      '25.jpg': { title: '纳木错', desc: '世界上海拔最高的大型湖泊，湖面海拔4718米，湖水碧蓝如镜。', tags: ['圣湖', '自然风光', '高原湖泊'] },
+      '24.jpg': { title: '色拉寺', desc: '拉萨三大寺之一，以每天下午的辩经活动闻名全藏区。', tags: ['藏传佛教', '辩经', '格鲁派'] },
+      '26.jpg': { title: '甘丹寺', desc: '格鲁派祖寺，位于旺波日山上，是藏传佛教重要的修行场所。', tags: ['格鲁派', '祖寺', '宗教圣地'] },
+      '27.jpg': { title: '罗布林卡', desc: '达赖喇嘛的夏宫，拥有众多藏式建筑和美丽的园林景观。', tags: ['皇家园林', '藏式建筑', '休闲胜地'] },
+      '28.jpg': { title: '小昭寺', desc: '与大昭寺同期建造，建筑风格融合汉藏特色。', tags: ['汉藏融合', '历史古寺', '宗教圣地'] },
+      '30.jpg': { title: '唐卡绘制', desc: '藏传佛教绘画艺术，使用天然矿物颜料，绘制佛像和佛经故事。', tags: ['传统工艺', '宗教艺术', '文化遗产'] },
+      '31.jpg': { title: '雪顿节展佛', desc: '雪顿节期间在哲蚌寺举行的盛大展佛仪式，是藏族重要的宗教节日。', tags: ['宗教节日', '文化盛典', '晒佛仪式'] },
+      '35.jpg': { title: '唐卡', desc: '藏传佛教绘画艺术，使用天然矿物颜料，绘制佛像、佛经故事，可收藏或装饰。', tags: ['手工艺品', '宗教艺术', '收藏珍品'] },
+      '36.jpg': { title: '藏香', desc: '以多种天然香料和药材配制，具有安神静心、净化空气的功效。', tags: ['传统工艺', '宗教用品', '馈赠佳品'] },
+      '38.jpg': { title: '藏银首饰', desc: '手工打造的银饰，镶嵌珊瑚、松石，图案多为吉祥八宝。', tags: ['手工艺品', '民族特色', '珠宝首饰'] },
+      '40.jpg': { title: '氆氇', desc: '藏族传统手工羊毛织品，用于制作藏袍、卡垫，质地厚实保暖。', tags: ['传统工艺', '羊毛织品', '民族服饰'] },
+      '41.jpg': { title: '酥油茶', desc: '藏族日常饮品，以砖茶、酥油、盐为原料，香浓可口，御寒提神。', tags: ['特色美食', '传统饮品', '藏式饮食'] },
+      '42.jpg': { title: '糌粑', desc: '藏族传统主食，将青稞炒熟磨粉，加酥油茶捏制而成。', tags: ['特色美食', '传统主食', '高原食品'] },
+      '43.jpg': { title: '牦牛肉火锅', desc: '选用高原牦牛肉，肉质鲜嫩，汤底浓郁，配以藏式香料。', tags: ['特色美食', '高原风味', '火锅'] },
+      '44.jpg': { title: '藏面', desc: '用青稞面手工拉制，搭配牦牛肉汤和酸萝卜，是拉萨街头常见小吃。', tags: ['特色美食', '街头小吃', '青稞制品'] },
+      '60.jpg': { title: '雪顿节', desc: '藏历六月底七月初举行，拉萨最盛大的传统节日，意为"酸奶宴"。展佛仪式在哲蚌寺举行，巨幅唐卡从山顶铺展至山脚，场面壮观。', tags: ['宗教节日', '展佛', '藏戏表演'] },
+      '61.jpg': { title: '藏历新年', desc: '藏族最重要的节日，藏历正月初一庆祝。家家户户摆放切玛（吉祥斗），互道"扎西德勒"，跳锅庄舞，祈愿新年吉祥如意。', tags: ['传统节日', '切玛', '吉祥祈福'] },
+      '66.jpg': { title: '望果节', desc: '藏历八月举行的丰收节，农民们绕着农田转圈祈祷，载歌载舞庆祝丰收，是西藏农业文化的重要体现。', tags: ['丰收节', '田间祈福', '传统舞蹈'] },
+      '62.jpg': { title: '酥油花灯节', desc: '藏历正月十五举行，人们用酥油制作各种精美的花灯和酥油花，入夜后点亮，五彩斑斓，如同仙境。', tags: ['花灯节', '酥油花', '元宵节'] },
+      '33.jpg': { title: '大昭寺', desc: '藏王松赞干布建造，供奉释迦牟尼12岁等身像，是藏传佛教最重要的寺庙之一，香火鼎盛。', tags: ['千年古寺', '释迦牟尼像', '转经道'] },
+      '22.jpg': { title: '纳木错', desc: '世界上海拔最高的大型湖泊，湖面海拔4718米，湖水碧蓝如镜，周围雪山环绕，是西藏三大圣湖之一。', tags: ['圣湖', '自然风光', '高原湖泊'] },
+      '23.jpg': { title: '色拉寺', desc: '拉萨三大寺之一，以每天下午的辩经活动闻名全藏区，辩经场面热烈壮观。', tags: ['藏传佛教', '辩经', '格鲁派'] },
+      '2.png': { title: '布达拉宫云海', desc: '清晨时分，布达拉宫被云海环绕，金色阳光洒在红白相间的宫殿上，与远处雪山交相辉映，宛如仙境。这是拉萨最美的日出景象之一。', tags: ['自然风光', '日出云海', '标志性建筑'] },
+      'namucuo-hero.jpg': { title: '纳木错圣湖', desc: '世界上海拔最高的大型湖泊，湖面海拔4718米。湖水湛蓝如宝石，倒映着蓝天白云和远处的念青唐古拉雪山，是西藏三大圣湖之一，被誉为"天湖"。', tags: ['圣湖', '自然风光', '高原湖泊', '念青唐古拉'] },
+      '88.jpg': { title: '纳木错圣湖全景', desc: '纳木错湖的壮丽全景，湛蓝的湖水与远处念青唐古拉雪山交相辉映，蓝天白云下的高原圣湖，展现出大自然最纯净的美。海拔4718米的天湖，是西藏三大圣湖之首。', tags: ['圣湖', '自然风光', '高原湖泊', '雪山', '全景'] }
+    };
+
+    // 为所有图片添加点击事件
+    document.querySelectorAll('img').forEach(img => {
+      const src = img.getAttribute('src');
+      if (src && !src.startsWith('https://')) {
+        const fileName = src.split('/').pop();
+        img.classList.add('clickable-image');
+        img.addEventListener('click', () => {
+          const data = imageData[fileName];
+          if (data) {
+            lightboxImage.src = src;
+            lightboxTitle.textContent = data.title;
+            lightboxDesc.textContent = data.desc;
+            lightboxMeta.innerHTML = data.tags.map(tag => `<span class="lightbox-tag">${tag}</span>`).join('');
+          } else {
+            // 没有详情数据的图片，只显示图片
+            lightboxImage.src = src;
+            lightboxTitle.textContent = '';
+            lightboxDesc.textContent = '';
+            lightboxMeta.innerHTML = '';
+          }
+          lightboxOverlay.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+    });
+
+    // 关闭灯箱
+    lightboxClose.addEventListener('click', () => {
+      lightboxOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // 点击遮罩层关闭灯箱
+    lightboxOverlay.addEventListener('click', (e) => {
+      if (e.target === lightboxOverlay) {
+        lightboxOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ESC键关闭灯箱
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxOverlay.classList.contains('active')) {
+        lightboxOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
